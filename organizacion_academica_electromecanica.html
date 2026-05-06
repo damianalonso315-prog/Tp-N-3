@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organización Académica – Ingeniería Electromecánica | UTN FRSR</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f9;
+    color: #1a1a2e;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    color: white;
+    padding: 28px 40px 22px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .header-logo {
+    width: 56px; height: 56px; flex-shrink: 0;
+    background: white;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900; color: #0f3460;
+    letter-spacing: -1px;
+  }
+  .header-text h1 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .header-text p  { font-size: 13px; opacity: 0.75; margin-top: 3px; }
+
+  /* ── CONSIGNA SECTION ── */
+  .consigna {
+    background: #e8f0fe;
+    border-left: 5px solid #4285f4;
+    margin: 24px 32px 0;
+    padding: 14px 20px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    color: #1a237e;
+    line-height: 1.6;
+  }
+  .consigna strong { font-weight: 600; }
+
+  /* ── MAIN CONTAINER ── */
+  .main { padding: 20px 32px 40px; }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 20px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    align-items: center;
+    font-size: 12.5px;
+    color: #444;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .legend-title { font-weight: 700; color: #1a1a2e; font-size: 13px; margin-right: 4px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .legend-dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+  .hint { margin-left: auto; font-size: 12px; color: #888; font-style: italic; }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  /* ── COLUMNS ── */
+  .col { display: flex; flex-direction: column; gap: 8px; }
+
+  .col-header {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 8px;
+    border-radius: 8px 8px 0 0;
+    color: white;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .n1 .col-header { background: #1565C0; }
+  .n2 .col-header { background: #2E7D32; }
+  .n3 .col-header { background: #6A1B9A; }
+  .n4 .col-header { background: #E65100; }
+
+  /* ── CARDS ── */
+  .card {
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, opacity 0.12s;
+    position: relative;
+    border: 1.5px solid transparent;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+  .card.active { outline: 2.5px solid #333; outline-offset: 1px; }
+
+  .card-inner { display: flex; flex-direction: column; gap: 1px; }
+  .card-num { font-size: 10px; font-weight: 400; opacity: 0.65; }
+  .card-name { font-size: 12px; }
+
+  .n1 .card { background: #E3F2FD; color: #0D47A1; border-color: #90CAF9; }
+  .n2 .card { background: #E8F5E9; color: #1B5E20; border-color: #A5D6A7; }
+  .n3 .card { background: #F3E5F5; color: #4A148C; border-color: #CE93D8; }
+  .n4 .card { background: #FFF3E0; color: #BF360C; border-color: #FFCC80; }
+  .card.seminario { opacity: 0.72; font-style: italic; }
+
+  /* ── INFO PANEL ── */
+  .info-panel {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    display: none;
+    animation: slideIn 0.18s ease;
+  }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .info-panel.visible { display: block; }
+
+  .info-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .info-title { font-size: 16px; font-weight: 700; color: #1a1a2e; }
+  .info-nivel { font-size: 11px; color: #888; margin-top: 3px; }
+  .close-btn {
+    background: #f5f5f5; border: none; border-radius: 50%;
+    width: 28px; height: 28px; cursor: pointer;
+    font-size: 14px; color: #666; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .close-btn:hover { background: #e0e0e0; }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .info-block { border-radius: 8px; padding: 12px 14px; }
+  .info-block.cursada { background: #E8F5E9; border-left: 4px solid #43A047; }
+  .info-block.aprobada { background: #FFEBEE; border-left: 4px solid #E53935; }
+  .info-block-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.6px; margin-bottom: 6px;
+  }
+  .info-block.cursada .info-block-title { color: #2E7D32; }
+  .info-block.aprobada .info-block-title { color: #C62828; }
+  .info-block-content { font-size: 12.5px; line-height: 1.6; color: #333; }
+
+  /* ── BLOQUES Y ÁREAS SECTION ── */
+  .section-title {
+    font-size: 15px; font-weight: 700; color: #1a1a2e;
+    margin: 28px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e0e0e0;
+  }
+
+  .bloques-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .bloque-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+  .bloque-header {
+    padding: 10px 14px;
+    font-size: 13px; font-weight: 700;
+    color: white;
+  }
+  .bloque-body { padding: 10px 14px; }
+  .bloque-area { margin-bottom: 10px; }
+  .bloque-area:last-child { margin-bottom: 0; }
+  .area-name {
+    font-size: 11.5px; font-weight: 700; color: #555;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .area-items { font-size: 12px; color: #333; line-height: 1.7; }
+  .area-item { display: flex; align-items: baseline; gap: 6px; }
+  .area-num { font-size: 10px; color: #999; min-width: 18px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1a1a2e;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 16px;
+    font-size: 11.5px;
+    margin-top: 10px;
+  }
+  footer strong { color: rgba(255,255,255,0.9); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    header { padding: 18px 20px; }
+    .main { padding: 16px 16px 30px; }
+    .consigna { margin: 16px 16px 0; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .info-grid { grid-template-columns: 1fr; }
+    .bloques-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">UTN</div>
+  <div class="header-text">
+    <h1>Ingeniería Electromecánica – Plan 2023</h1>
+    <p>Facultad Regional San Rafael · Organización Académica Curricular · Ciclo Lectivo 2025–2026</p>
+  </div>
+</header>
+
+<div class="consigna">
+  <strong>Consigna:</strong> Realizar un esquema que permita observar la organización académica de la carrera que cursa, en función de los bloques curriculares y las áreas, listar las asignaturas que comprende cada una.
+</div>
+
+<div class="main">
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <span class="legend-title">Referencias:</span>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#43A047; border:1px solid #2E7D32;"></div>
+      <span><strong>Verde</strong> – Materias que debés tener <strong>cursadas</strong> para cursar la materia de destino</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#E53935; border:1px solid #C62828;"></div>
+      <span><strong>Rojo</strong> – Materias que debés tener <strong>aprobadas</strong> para cursar y rendir</span>
+    </div>
+    <span class="hint">↓ Hacé click en cualquier materia para ver sus correlatividades</span>
+  </div>
+
+  <!-- CORRELATIVIDADES GRID -->
+  <div class="grid">
+
+    <!-- 1° NIVEL -->
+    <div class="col n1">
+      <div class="col-header">1° Nivel</div>
+      <div class="card" id="c1" onclick="showInfo('c1')"><div class="card-inner"><span class="card-num">1</span><span class="card-name">Análisis Matemático I</span></div></div>
+      <div class="card" id="c2" onclick="showInfo('c2')"><div class="card-inner"><span class="card-num">2</span><span class="card-name">Química General</span></div></div>
+      <div class="card" id="c3" onclick="showInfo('c3')"><div class="card-inner"><span class="card-num">3</span><span class="card-name">Física I</span></div></div>
+      <div class="card" id="c4" onclick="showInfo('c4')"><div class="card-inner"><span class="card-num">4</span><span class="card-name">Ingeniería Electromecánica I (Integ.)</span></div></div>
+      <div class="card" id="c5" onclick="showInfo('c5')"><div class="card-inner"><span class="card-num">5</span><span class="card-name">Álgebra y Geometría Analítica</span></div></div>
+      <div class="card" id="c6" onclick="showInfo('c6')"><div class="card-inner"><span class="card-num">6</span><span class="card-name">Ingeniería y Sociedad</span></div></div>
+      <div class="card" id="c7" onclick="showInfo('c7')"><div class="card-inner"><span class="card-num">7</span><span class="card-name">Sistemas de Representación</span></div></div>
+      <div class="card" id="c8" onclick="showInfo('c8')"><div class="card-inner"><span class="card-num">8</span><span class="card-name">Representación Gráfica</span></div></div>
+      <div class="card seminario" id="c01" onclick="showInfo('c01')"><div class="card-inner"><span class="card-num">0.1</span><span class="card-name">Seminario de Introducción al Inglés I</span></div></div>
+    </div>
+
+    <!-- 2° NIVEL -->
+    <div class="col n2">
+      <div class="col-header">2° Nivel</div>
+      <div class="card" id="c9" onclick="showInfo('c9')"><div class="card-inner"><span class="card-num">9</span><span class="card-name">Física II</span></div></div>
+      <div class="card" id="c10" onclick="showInfo('c10')"><div class="card-inner"><span class="card-num">10</span><span class="card-name">Estabilidad</span></div></div>
+      <div class="card" id="c11" onclick="showInfo('c11')"><div class="card-inner"><span class="card-num">11</span><span class="card-name">Ingeniería Electromecánica II (Integ.)</span></div></div>
+      <div class="card" id="c12" onclick="showInfo('c12')"><div class="card-inner"><span class="card-num">12</span><span class="card-name">Conocimiento de Materiales</span></div></div>
+      <div class="card" id="c13" onclick="showInfo('c13')"><div class="card-inner"><span class="card-num">13</span><span class="card-name">Análisis Matemático II</span></div></div>
+      <div class="card" id="c14" onclick="showInfo('c14')"><div class="card-inner"><span class="card-num">14</span><span class="card-name">Programación en Computación</span></div></div>
+      <div class="card" id="c15" onclick="showInfo('c15')"><div class="card-inner"><span class="card-num">15</span><span class="card-name">Probabilidad y Estadística</span></div></div>
+      <div class="card seminario" id="c02" onclick="showInfo('c02')"><div class="card-inner"><span class="card-num">0.2</span><span class="card-name">Seminario de Introducción al Inglés II</span></div></div>
+    </div>
+
+    <!-- 3° NIVEL -->
+    <div class="col n3">
+      <div class="col-header">3° Nivel</div>
+      <div class="card" id="c17" onclick="showInfo('c17')"><div class="card-inner"><span class="card-num">17</span><span class="card-name">Tecnología Mecánica</span></div></div>
+      <div class="card" id="c18" onclick="showInfo('c18')"><div class="card-inner"><span class="card-num">18</span><span class="card-name">Ingeniería Electromecánica III (Integradora)</span></div></div>
+      <div class="card" id="c19" onclick="showInfo('c19')"><div class="card-inner"><span class="card-num">19</span><span class="card-name">Mecánica y Mecanismos</span></div></div>
+      <div class="card" id="c20" onclick="showInfo('c20')"><div class="card-inner"><span class="card-num">20</span><span class="card-name">Electrotecnia</span></div></div>
+      <div class="card" id="c21" onclick="showInfo('c21')"><div class="card-inner"><span class="card-num">21</span><span class="card-name">Termodinámica Técnica</span></div></div>
+      <div class="card" id="c22" onclick="showInfo('c22')"><div class="card-inner"><span class="card-num">22</span><span class="card-name">Matemática para Ing. Electromecánica</span></div></div>
+      <div class="card" id="c32" onclick="showInfo('c32')"><div class="card-inner"><span class="card-num">32</span><span class="card-name">Economía</span></div></div>
+      <div class="card" id="cE1" onclick="showInfo('cE1')"><div class="card-inner"><span class="card-num">E.1</span><span class="card-name">Gestión de Tecnologías Sustentables</span></div></div>
+      <div class="card seminario" id="c16" onclick="showInfo('c16')"><div class="card-inner"><span class="card-num">16</span><span class="card-name">Inglés I</span></div></div>
+    </div>
+
+    <!-- 4° NIVEL -->
+    <div class="col n4">
+      <div class="col-header">4° Nivel</div>
+      <div class="card" id="c26" onclick="showInfo('c26')"><div class="card-inner"><span class="card-num">26</span><span class="card-name">Elementos de Máquinas</span></div></div>
+      <div class="card" id="c27" onclick="showInfo('c27')"><div class="card-inner"><span class="card-num">27</span><span class="card-name">Electrónica Industrial</span></div></div>
+      <div class="card" id="c18b" onclick="showInfo('c18b')"><div class="card-inner"><span class="card-num">18</span><span class="card-name">Mecánica de Fluidos y Máq. Fluidodinámicas</span></div></div>
+      <div class="card" id="c19b" onclick="showInfo('c19b')"><div class="card-inner"><span class="card-num">19</span><span class="card-name">Máquinas Eléctricas</span></div></div>
+      <div class="card" id="c30" onclick="showInfo('c30')"><div class="card-inner"><span class="card-num">30</span><span class="card-name">Mediciones Eléctricas</span></div></div>
+      <div class="card" id="c31" onclick="showInfo('c31')"><div class="card-inner"><span class="card-num">31</span><span class="card-name">Máquinas Térmicas</span></div></div>
+      <div class="card" id="c33" onclick="showInfo('c33')"><div class="card-inner"><span class="card-num">33</span><span class="card-name">Legislación</span></div></div>
+      <div class="card" id="c24" onclick="showInfo('c24')"><div class="card-inner"><span class="card-num">24</span><span class="card-name">Higiene y Seguridad Industrial</span></div></div>
+      <div class="card seminario" id="c25" onclick="showInfo('c25')"><div class="card-inner"><span class="card-num">25</span><span class="card-name">Inglés II</span></div></div>
+      <div class="card seminario" id="cE2" onclick="showInfo('cE2')"><div class="card-inner"><span class="card-num">E.2</span><span class="card-name">Preparación de Documentación Técnica</span></div></div>
+    </div>
+  </div>
+
+  <!-- INFO PANEL -->
+  <div id="info-panel" class="info-panel">
+    <div class="info-header">
+      <div>
+        <div class="info-title" id="info-name"></div>
+        <div class="info-nivel" id="info-nivel"></div>
+      </div>
+      <button class="close-btn" onclick="closeInfo()" title="Cerrar">✕</button>
+    </div>
+    <div class="info-grid">
+      <div class="info-block cursada">
+        <div class="info-block-title">✅ Para cursar – tener cursadas:</div>
+        <div class="info-block-content" id="info-cursar"></div>
+      </div>
+      <div class="info-block aprobada">
+        <div class="info-block-title">📋 Para cursar y rendir – tener aprobadas:</div>
+        <div class="info-block-content" id="info-aprobada"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUES CURRICULARES Y ÁREAS -->
+  <div class="section-title">Bloques Curriculares y Áreas – Diseño Curricular 2023</div>
+
+  <div class="bloques-grid">
+
+    <div class="bloque-card">
+      <div class="bloque-header" style="background:#1565C0;">Bloque de Ciencias Básicas</div>
+      <div class="bloque-body">
+        <div class="bloque-area">
+          <div class="area-name">Matemática</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">1</span> Análisis Matemático I</div>
+            <div class="area-item"><span class="area-num">5</span> Álgebra y Geometría Analítica</div>
+            <div class="area-item"><span class="area-num">13</span> Análisis Matemático II</div>
+            <div class="area-item"><span class="area-num">15</span> Probabilidad y Estadística</div>
+            <div class="area-item"><span class="area-num">22</span> Matemática para Ing. Electromecánica</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Física</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">3</span> Física I</div>
+            <div class="area-item"><span class="area-num">9</span> Física II</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Química</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">2</span> Química General</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Computación</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">14</span> Programación en Computación</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque-card">
+      <div class="bloque-header" style="background:#2E7D32;">Bloque de Tecnologías Básicas</div>
+      <div class="bloque-body">
+        <div class="bloque-area">
+          <div class="area-name">Mecánica Aplicada</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">10</span> Estabilidad</div>
+            <div class="area-item"><span class="area-num">19</span> Mecánica y Mecanismos</div>
+            <div class="area-item"><span class="area-num">17</span> Tecnología Mecánica</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Electricidad y Electrónica</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">20</span> Electrotecnia</div>
+            <div class="area-item"><span class="area-num">27</span> Electrónica Industrial</div>
+            <div class="area-item"><span class="area-num">30</span> Mediciones Eléctricas</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Materiales</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">12</span> Conocimiento de Materiales</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Termodinámica y Fluidos</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">21</span> Termodinámica Técnica</div>
+            <div class="area-item"><span class="area-num">18</span> Mecánica de Fluidos y Máq. Fluidodinámicas</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Representación</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">7</span> Sistemas de Representación</div>
+            <div class="area-item"><span class="area-num">8</span> Representación Gráfica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque-card">
+      <div class="bloque-header" style="background:#6A1B9A;">Bloque de Tecnologías Aplicadas</div>
+      <div class="bloque-body">
+        <div class="bloque-area">
+          <div class="area-name">Máquinas y Elementos</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">26</span> Elementos de Máquinas</div>
+            <div class="area-item"><span class="area-num">19</span> Máquinas Eléctricas</div>
+            <div class="area-item"><span class="area-num">31</span> Máquinas Térmicas</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Integradoras</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">4</span> Ingeniería Electromecánica I (Integ.)</div>
+            <div class="area-item"><span class="area-num">11</span> Ingeniería Electromecánica II (Integ.)</div>
+            <div class="area-item"><span class="area-num">18</span> Ingeniería Electromecánica III (Integ.)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque-card">
+      <div class="bloque-header" style="background:#E65100;">Bloque de Ciencias Sociales y Humanidades</div>
+      <div class="bloque-body">
+        <div class="bloque-area">
+          <div class="area-name">Economía y Gestión</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">6</span> Ingeniería y Sociedad</div>
+            <div class="area-item"><span class="area-num">32</span> Economía</div>
+            <div class="area-item"><span class="area-num">33</span> Legislación</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Seguridad y Medio Ambiente</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">24</span> Higiene y Seguridad Industrial</div>
+            <div class="area-item"><span class="area-num">E.1</span> Gestión de Tecnologías Sustentables</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Idiomas</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">0.1</span> Seminario de Introducción al Inglés I</div>
+            <div class="area-item"><span class="area-num">0.2</span> Seminario de Introducción al Inglés II</div>
+            <div class="area-item"><span class="area-num">16</span> Inglés I</div>
+            <div class="area-item"><span class="area-num">25</span> Inglés II</div>
+          </div>
+        </div>
+        <div class="bloque-area">
+          <div class="area-name">Comunicación Técnica</div>
+          <div class="area-items">
+            <div class="area-item"><span class="area-num">E.2</span> Preparación de Documentación Técnica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <strong>UTN – Facultad Regional San Rafael</strong> · Secretaría Académica · Diseño Curricular 2023 – Ord. Nº 1851-CSU · Res. Nº 356/24 C.D.-FRSR
+</footer>
+
+<script>
+const data = {
+  c1:  { name:"Análisis Matemático I",                nivel:"1° Nivel",  cursar:"—",  aprobada:"—" },
+  c2:  { name:"Química General",                       nivel:"1° Nivel",  cursar:"—",  aprobada:"—" },
+  c3:  { name:"Física I",                              nivel:"1° Nivel",  cursar:"—",  aprobada:"—" },
+  c4:  { name:"Ingeniería Electromecánica I (Integ.)", nivel:"1° Nivel",  cursar:"—",  aprobada:"—" },
+  c5:  { name:"Álgebra y Geometría Analítica",         nivel:"1° Nivel",  cursar:"—",  aprobada:"—" },
+  c6:  { name:"Ingeniería y Sociedad",                 nivel:"1° Nivel",  cursar:"—",  aprobada:"—" },
+  c7:  { name:"Sistemas de Representación",            nivel:"1° Nivel",  cursar:"—",  aprobada:"—" },
+  c8:  { name:"Representación Gráfica",                nivel:"1° Nivel",  cursar:"—",  aprobada:"—" },
+  c01: { name:"Seminario de Introducción al Inglés I", nivel:"1° Nivel",  cursar:"—",  aprobada:"—" },
+
+  c9:  { name:"Física II",                             nivel:"2° Nivel",  cursar:"Análisis Matemático I – Física I", aprobada:"—" },
+  c10: { name:"Estabilidad",                           nivel:"2° Nivel",  cursar:"Análisis Matemático I – Física I – Álgebra y Geometría Analítica", aprobada:"—" },
+  c11: { name:"Ingeniería Electromecánica II (Integ.)",nivel:"2° Nivel",  cursar:"Análisis Matemático I – Ing. Electromecánica I – Álgebra y Geometría Analítica", aprobada:"—" },
+  c12: { name:"Conocimiento de Materiales",            nivel:"2° Nivel",  cursar:"Química General", aprobada:"—" },
+  c13: { name:"Análisis Matemático II",                nivel:"2° Nivel",  cursar:"Análisis Matemático I – Álgebra y Geometría Analítica", aprobada:"—" },
+  c14: { name:"Programación en Computación",           nivel:"2° Nivel",  cursar:"Análisis Matemático I – Álgebra y Geometría Analítica", aprobada:"—" },
+  c15: { name:"Probabilidad y Estadística",            nivel:"2° Nivel",  cursar:"Análisis Matemático I – Álgebra y Geometría Analítica", aprobada:"—" },
+  c02: { name:"Seminario de Introducción al Inglés II",nivel:"2° Nivel",  cursar:"—", aprobada:"—" },
+
+  c17: { name:"Tecnología Mecánica",                   nivel:"3° Nivel",  cursar:"Física II – Conocimiento de Materiales", aprobada:"Análisis Matemático I – Física I – Ingeniería Electromecánica I – Álgebra y Geometría Analítica" },
+  c18: { name:"Ingeniería Electromecánica III (Integ.)",nivel:"3° Nivel", cursar:"Física II – Ing. Electromecánica II (Integ.) – Análisis Matemático II", aprobada:"Análisis Matemático I – Física I – Ing. Electromecánica I – Álgebra y Geometría Analítica" },
+  c19: { name:"Mecánica y Mecanismos",                 nivel:"3° Nivel",  cursar:"Representación Gráfica – Estabilidad – Análisis Matemático II", aprobada:"Análisis Matemático I – Física I – Álgebra y Geometría Analítica – Sistemas de Representación" },
+  c20: { name:"Electrotecnia",                         nivel:"3° Nivel",  cursar:"Física II – Análisis Matemático II", aprobada:"Análisis Matemático I – Física I – Álgebra y Geometría Analítica" },
+  c21: { name:"Termodinámica Técnica",                 nivel:"3° Nivel",  cursar:"Física II", aprobada:"Análisis Matemático I – Física I" },
+  c22: { name:"Matemática para Ing. Electromecánica",  nivel:"3° Nivel",  cursar:"Análisis Matemático I – Física I", aprobada:"Análisis Matemático I – Álgebra y Geometría Analítica" },
+  c32: { name:"Economía",                              nivel:"3° Nivel",  cursar:"Ingeniería Electromecánica II (Integ.)", aprobada:"Ingeniería y Sociedad" },
+  cE1: { name:"Gestión de Tecnologías Sustentables",   nivel:"3° Nivel",  cursar:"Ingeniería Electromecánica II (Integ.)", aprobada:"—" },
+  c16: { name:"Inglés I",                              nivel:"3° Nivel",  cursar:"—", aprobada:"—" },
+
+  c26: { name:"Elementos de Máquinas",                 nivel:"4° Nivel",  cursar:"Física II – Tecnología Mecánica – Ing. Electromecánica III – Mecánica y Mecanismos", aprobada:"Estabilidad – Ing. Electromecánica II – Conocimiento de Materiales – Análisis Matemático II – Programación en Computación – Inglés I" },
+  c27: { name:"Electrónica Industrial",                nivel:"4° Nivel",  cursar:"Electrotecnia", aprobada:"Análisis Matemático II – Física II" },
+  c18b:{ name:"Mecánica de Fluidos y Máq. Fluidodinámicas", nivel:"4° Nivel", cursar:"Física II – Matemática para Ing. Electromecánica – Mecánica y Mecanismos – Termodinámica Técnica", aprobada:"Estabilidad – Análisis Matemático II – Programación en Computación" },
+  c19b:{ name:"Máquinas Eléctricas",                   nivel:"4° Nivel",  cursar:"Electrotecnia – Matemática para Ing. Electromecánica", aprobada:"Física II – Análisis Matemático II" },
+  c30: { name:"Mediciones Eléctricas",                 nivel:"4° Nivel",  cursar:"Electrotecnia – Matemática para Ing. Electromecánica", aprobada:"Física II – Análisis Matemático II" },
+  c31: { name:"Máquinas Térmicas",                     nivel:"4° Nivel",  cursar:"Termodinámica Técnica – Matemática para Ing. Electromecánica", aprobada:"Física II" },
+  c33: { name:"Legislación",                           nivel:"4° Nivel",  cursar:"Ingeniería Electromecánica II (Integ.)", aprobada:"Ingeniería y Sociedad" },
+  c24: { name:"Higiene y Seguridad Industrial",        nivel:"4° Nivel",  cursar:"Física II", aprobada:"Análisis Matemático I – Química General – Física I – Ingeniería y Sociedad" },
+  c25: { name:"Inglés II",                             nivel:"4° Nivel",  cursar:"Inglés I", aprobada:"—" },
+  cE2: { name:"Preparación de Documentación Técnica",  nivel:"4° Nivel",  cursar:"Sistemas de Representación", aprobada:"—" },
+};
+
+let activeId = null;
+
+function showInfo(id) {
+  const d = data[id];
+  if (!d) return;
+  if (activeId) document.getElementById(activeId)?.classList.remove('active');
+  activeId = id;
+  document.getElementById(id)?.classList.add('active');
+  document.getElementById('info-name').textContent = d.name;
+  document.getElementById('info-nivel').textContent = d.nivel;
+  document.getElementById('info-cursar').textContent = d.cursar;
+  document.getElementById('info-aprobada').textContent = d.aprobada;
+  const panel = document.getElementById('info-panel');
+  panel.classList.add('visible');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function closeInfo() {
+  if (activeId) document.getElementById(activeId)?.classList.remove('active');
+  activeId = null;
+  document.getElementById('info-panel').classList.remove('visible');
+}
+</script>
+</body>
+</html>
